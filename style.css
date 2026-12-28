@@ -1,0 +1,5 @@
+body { margin: 0 auto; padding: 40px 24px; max-width: 760px; font-family: system-ui, "Malgun Gothic", sans-serif; font-size: 15px; line-height: 1.7; color: #171717; background: #fff; }
+h1 { font-size: 26px; margin: 0 0 6px; } h2 { font-size: 18px; margin: 32px 0 8px; } p, li { margin: 0 0 10px; }
+nav, footer { font-size: 13px; color: #666; } nav a, footer a { margin-right: 14px; } a { color: #1d4ed8; }
+.note { border-left: 4px solid #d97706; background: #f7f7f7; padding: 10px 14px; font-size: 14px; }
+.ko { color: #555; font-size: 14px; }

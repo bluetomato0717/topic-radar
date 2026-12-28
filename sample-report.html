@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topic Radar 검증 보고서 2026-12-27</title>
+<style>
+  :root { --bg:#ffffff; --fg:#171717; --mut:#6b6b6b; --line:#e5e5e5; --card:#fafafa; --blue:#2563eb; --green:#16a34a; --amber:#d97706; --red:#dc2626; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111214; --fg:#ececec; --mut:#9a9a9a; --line:#2c2d31; --card:#191a1d; } }
+  html { background:var(--bg); color:var(--fg); }
+  body { margin:0 auto; padding:32px 24px 64px; max-width:1080px; font-family:system-ui,"Malgun Gothic",sans-serif; font-size:14px; line-height:1.6; }
+  h1 { font-size:24px; margin:0 0 4px; } h2 { font-size:17px; margin:36px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:15px; margin:0 0 6px; } p { margin:0 0 10px; } a { color:var(--blue); }
+  .muted { color:var(--mut); } .small { font-size:12px; }
+  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
+  .kpi b { display:block; font-size:22px; line-height:1.3; } .kpi span { color:var(--mut); font-size:12px; }
+  .banner { border-left:4px solid var(--amber); background:var(--card); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; }
+  .banner.own { border-left-color:var(--blue); }
+  .verdict { display:flex; gap:16px; align-items:center; flex-wrap:wrap; padding:18px 20px; border-radius:8px; border:1px solid var(--line); background:var(--card); border-top:4px solid var(--mut); }
+  .verdict.good { border-top-color:var(--green); } .verdict.warn { border-top-color:var(--amber); } .verdict.bad { border-top-color:var(--red); }
+  .verdict b { font-size:22px; } .tag { font-size:11px; padding:2px 9px; border-radius:999px; border:1px solid var(--line); white-space:nowrap; }
+  .tag.own { background:var(--blue); color:#fff; border-color:transparent; }
+  .pass { background:var(--green); color:#fff; border-color:transparent; } .fail { background:var(--red); color:#fff; border-color:transparent; } .none { color:var(--mut); }
+  table { width:100%; border-collapse:collapse; font-size:13px; } th,td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mut); font-weight:600; } td.r, th.r { text-align:right; font-variant-numeric:tabular-nums; }
+  svg { width:100%; height:auto; display:block; } .bar.ok { fill:var(--green); } .bar.mid { fill:var(--amber); } .bar.low { fill:var(--mut); }
+  .ref { stroke:var(--mut); stroke-dasharray:4 4; stroke-width:1; } .ref.pass { stroke:var(--green); } .ref.retry { stroke:var(--amber); }
+  .axis { stroke:var(--fg); stroke-width:1; } .reft,.tick,.val { font-size:10px; fill:var(--mut); } .val { fill:var(--fg); }
+  section.concept { border:1px solid var(--line); border-radius:8px; padding:16px 18px; margin:14px 0; background:var(--card); }
+  .meter { display:inline-block; width:90px; height:8px; background:var(--line); border-radius:4px; vertical-align:middle; margin-right:6px; overflow:hidden; }
+  .meter i { display:block; height:100%; background:var(--blue); }
+  ul { margin:0; padding-left:18px; } li { margin-bottom:5px; }
+  footer { margin-top:40px; padding-top:12px; border-top:1px solid var(--line); color:var(--mut); font-size:12px; }
+</style></head><body>
+
+<h1>Topic Radar 검증 보고서</h1>
+<p class="muted">2026-12-27 작성 · 한국어 쇼츠 주제 추천이 실제로 통하는지 확인하는 실험 · 추천 기준일 2026-11-26</p>
+
+<div class="banner"><b>표본 데이터입니다.</b> 이 보고서의 채널, 제목, 조회수는 화면을 보여 주기 위해 임의로 만든 값이며 실제 YouTube 데이터가 아닙니다.</div>
+<div class="banner own"><span class="tag own">직접 계산</span> 표시가 붙은 값(평소 대비 배수, 터짐 비율, 배율, 컨셉·주제 이름)은 Topic Radar가 독자적으로 계산하거나 붙인 것입니다. YouTube가 제공하거나 승인한 값이 아닙니다. 조회수와 구독자 수는 YouTube Data API에서 가져온 값입니다(마지막 수집 2026-12-27).</div>
+
+<h2>1. 판정</h2>
+<div class="verdict good">
+  <b>서비스 설계로 진행</b>
+  
+  <span class="tag">잠정(과거 데이터 기준)</span>
+  
+  <span class="muted small">검증한 주 11개</span>
+</div>
+<p class="small" style="margin-top:8px">사람 점검(가설 1·2) 전입니다. 두 가설이 통과한다고 가정한 판정입니다.</p>
+<p class="small muted" style="margin-top:8px">터짐 = 같은 채널 직전 쇼츠 20개 조회수 중앙값의 3배 이상. 배율 = 추천 주제의 터짐 비율 ÷ 같은 컨셉 전체의 터짐 비율.</p>
+<table>
+  <tr><th>가설</th><th>내용</th><th>성격</th><th class="r">결과 <span class="tag own">직접 계산</span></th><th>통과 기준</th><th>판정</th></tr>
+  
+  <tr><td>가설 1</td><td>채널을 말이 되는 컨셉으로 나눌 수 있다<div class="small muted">사람 점검 전</div></td><td class="small">필수</td>
+      <td class="r">아직 없음</td><td class="small">사람이 본 적합 비율 80% 이상</td>
+      <td><span class="tag none">아직 없음</span></td></tr>
+  
+  <tr><td>가설 2</td><td>컨셉 안에서 쇼츠를 말이 되는 주제로 묶을 수 있다<div class="small muted">사람 점검 전</div></td><td class="small">필수</td>
+      <td class="r">아직 없음</td><td class="small">사람이 본 일관 비율 80% 이상</td>
+      <td><span class="tag none">아직 없음</span></td></tr>
+  
+  <tr><td>가설 3</td><td>같은 컨셉 안에서도 주제에 따라 터짐 비율이 다르다<div class="small muted">주제 라벨을 섞었을 때의 p값 (기간이 겹치지 않는 주만 사용)</div></td><td class="small">필수</td>
+      <td class="r">0.001</td><td class="small">p값 0.01 미만</td>
+      <td><span class="tag pass">통과</span></td></tr>
+  
+  <tr><td>가설 4</td><td>그 차이가 다음 기간까지 이어진다<div class="small muted">컨셉 안에서 잰 순위 상관의 주 단위 중앙값</div></td><td class="small">필수</td>
+      <td class="r">0.42</td><td class="small">순위 상관 0.3 이상</td>
+      <td><span class="tag pass">통과</span></td></tr>
+  
+  <tr><td>가설 5</td><td>컨셉 안 추천이 통한다<div class="small muted">배율 1.5 이상인 주의 비율 · 배율 중앙값 2.42</div></td><td class="small">필수 · 핵심</td>
+      <td class="r">100%</td><td class="small">배율 1.5 이상인 주가 70% 이상</td>
+      <td><span class="tag pass">통과</span></td></tr>
+  
+  <tr><td>가설 6</td><td>여러 컨셉에서 고르게 통한다<div class="small muted">컨셉 6개 중 6개가 배율 1.5 이상</div></td><td class="small">참고</td>
+      <td class="r">100%</td><td class="small">통하는 컨셉이 50% 이상</td>
+      <td><span class="tag pass">통과</span></td></tr>
+  
+  <tr><td>가설 7</td><td>컨셉을 나누는 것이 실제로 도움이 된다<div class="small muted">컨셉 구분 없는 추천의 배율 중앙값 2.89과 비교</div></td><td class="small">참고</td>
+      <td class="r">2.42</td><td class="small">컨셉 구분 없는 추천의 배율(2.89)보다 높음</td>
+      <td><span class="tag fail">미달</span></td></tr>
+  
+  <tr><td>가설 8</td><td>규모에 따라 답이 다르다<div class="small muted">표본 부족</div></td><td class="small">참고</td>
+      <td class="r">아직 없음</td><td class="small">상위 주제 겹침 50% 미만</td>
+      <td><span class="tag none">아직 없음</span></td></tr>
+  
+  <tr><td>가설 9</td><td>신규·소형 채널에는 조회수 범위가 쓸 만하다<div class="small muted">구독자 1천 미만 채널의 주제별 조회수 중앙값 순위 상관</div></td><td class="small">참고</td>
+      <td class="r">0.39</td><td class="small">순위 상관 0.3 이상</td>
+      <td><span class="tag pass">통과</span></td></tr>
+  
+  <tr><td>가설 10</td><td>전망 모델이 단순 통계보다 낫다<div class="small muted">같은 4개 주에서 단순 통계 추천의 배율 중앙값과 비교</div></td><td class="small">참고</td>
+      <td class="r">2.46</td><td class="small">단순 통계의 배율(2.54)보다 높음</td>
+      <td><span class="tag fail">미달</span></td></tr>
+  
+</table>
+
+<h2>2. 데이터 규모</h2>
+<div class="grid">
+  <div class="card kpi"><b>660</b><span>채널</span></div>
+  <div class="card kpi"><b>79,059</b><span>쇼츠</span></div>
+  <div class="card kpi"><b>1</b><span>추적 일수</span></div>
+  <div class="card kpi"><b>0.0%</b><span>사라진 영상 비율 (다시 확인한 영상 중)</span></div>
+  <div class="card kpi"><b>0.0%</b><span>7일 조회수를 보간한 비율</span></div>
+</div>
+<table style="margin-top:12px"><tr><th>구독자 규모</th><th class="r">&lt;1k</th><th class="r">1k-10k</th><th class="r">10k-100k</th><th class="r">100k+</th></tr>
+<tr><td>채널 수</td><td class="r">216</td><td class="r">238</td><td class="r">126</td><td class="r">80</td></tr></table>
+
+<h2>3. 컨셉</h2>
+
+<p class="small muted">여러 컨셉에 걸쳐 있어 어느 한 컨셉에 넣지 못한 채널: 0.0%. 평가 가능 = 채널 100개 이상이고 평가 대상 주제 10개 이상.</p>
+<table><tr><th>컨셉 <span class="tag own">직접 계산</span></th><th class="r">채널</th><th class="r">평가 대상 주제</th><th>평가</th></tr>
+<tr><td>재테크</td><td class="r">110</td><td class="r">27</td>
+<td><span class="tag pass">평가 가능</span></td></tr><tr><td>요리</td><td class="r">110</td><td class="r">24</td>
+<td><span class="tag pass">평가 가능</span></td></tr><tr><td>게임</td><td class="r">110</td><td class="r">25</td>
+<td><span class="tag pass">평가 가능</span></td></tr><tr><td>반려동물</td><td class="r">110</td><td class="r">23</td>
+<td><span class="tag pass">평가 가능</span></td></tr><tr><td>과학</td><td class="r">110</td><td class="r">27</td>
+<td><span class="tag pass">평가 가능</span></td></tr><tr><td>뷰티</td><td class="r">110</td><td class="r">25</td>
+<td><span class="tag pass">평가 가능</span></td></tr></table>
+
+
+<h2>4. 주 단위 검증 결과</h2>
+
+<div class="card"><svg viewBox="0 0 720 220" role="img" aria-label="주 단위 배율"><line class="ref base" x1="40" x2="708" y1="128.7" y2="128.7"/><text class="reft" x="706" y="125.7" text-anchor="end">1.0 컨셉 평균</text><line class="ref retry" x1="40" x2="708" y1="116.0" y2="116.0"/><text class="reft" x="706" y="113.0" text-anchor="end">1.2 재시도 기준</text><line class="ref pass" x1="40" x2="708" y1="97.0" y2="97.0"/><text class="reft" x="706" y="94.0" text-anchor="end">1.5 통과 기준</text><rect class="bar ok" x="52.4" y="34.4" width="36.0" height="157.6" rx="2"><title>2026-08-31 · 2.49</title></rect><text class="val" x="70.4" y="31.4" text-anchor="middle">2.49</text><text class="tick" x="70.4" y="212" text-anchor="middle">08-31</text><rect class="bar ok" x="113.1" y="37.2" width="36.0" height="154.8" rx="2"><title>2026-09-07 · 2.44</title></rect><text class="val" x="131.1" y="34.2" text-anchor="middle">2.44</text><text class="tick" x="131.1" y="212" text-anchor="middle">09-07</text><rect class="bar ok" x="173.8" y="43.9" width="36.0" height="148.1" rx="2"><title>2026-09-14 · 2.34</title></rect><text class="val" x="191.8" y="40.9" text-anchor="middle">2.34</text><text class="tick" x="191.8" y="212" text-anchor="middle">09-14</text><rect class="bar ok" x="234.5" y="39.1" width="36.0" height="152.9" rx="2"><title>2026-09-21 · 2.41</title></rect><text class="val" x="252.5" y="36.1" text-anchor="middle">2.41</text><text class="tick" x="252.5" y="212" text-anchor="middle">09-21</text><rect class="bar ok" x="295.3" y="40.3" width="36.0" height="151.7" rx="2"><title>2026-09-28 · 2.40</title></rect><text class="val" x="313.3" y="37.3" text-anchor="middle">2.40</text><text class="tick" x="313.3" y="212" text-anchor="middle">09-28</text><rect class="bar ok" x="356.0" y="47.2" width="36.0" height="144.8" rx="2"><title>2026-10-05 · 2.29</title></rect><text class="val" x="374.0" y="44.2" text-anchor="middle">2.29</text><text class="tick" x="374.0" y="212" text-anchor="middle">10-05</text><rect class="bar ok" x="416.7" y="38.5" width="36.0" height="153.5" rx="2"><title>2026-10-12 · 2.42</title></rect><text class="val" x="434.7" y="35.5" text-anchor="middle">2.42</text><text class="tick" x="434.7" y="212" text-anchor="middle">10-12</text><rect class="bar ok" x="477.5" y="53.6" width="36.0" height="138.4" rx="2"><title>2026-10-19 · 2.18</title></rect><text class="val" x="495.5" y="50.6" text-anchor="middle">2.18</text><text class="tick" x="495.5" y="212" text-anchor="middle">10-19</text><rect class="bar ok" x="538.2" y="30.9" width="36.0" height="161.1" rx="2"><title>2026-10-26 · 2.54</title></rect><text class="val" x="556.2" y="27.9" text-anchor="middle">2.54</text><text class="tick" x="556.2" y="212" text-anchor="middle">10-26</text><rect class="bar ok" x="598.9" y="31.4" width="36.0" height="160.6" rx="2"><title>2026-11-02 · 2.54</title></rect><text class="val" x="616.9" y="28.4" text-anchor="middle">2.54</text><text class="tick" x="616.9" y="212" text-anchor="middle">11-02</text><rect class="bar ok" x="659.6" y="28.4" width="36.0" height="163.6" rx="2"><title>2026-11-09 · 2.58</title></rect><text class="val" x="677.6" y="25.4" text-anchor="middle">2.58</text><text class="tick" x="677.6" y="212" text-anchor="middle">11-09</text><line class="axis" x1="40" x2="708" y1="192.0" y2="192.0"/></svg></div>
+<p class="small muted" style="margin-top:8px">막대 하나가 한 주의 검증이다. 그 주 이전 데이터만으로 컨셉마다 주제 5개를 뽑고, 이후 14일의 터짐 비율을 컨셉 평균과 비교했다. <span class="tag own">직접 계산</span></p>
+<p class="small">추천 주제에서 영상이 가장 많은 채널 한 곳의 비중: 평균 8%. 높을수록 주제가 아니라 특정 채널의 실적일 가능성이 크다.</p>
+
+
+<h2>5. 미리 적은 예측 대조</h2>
+<p class="muted">아직 없음. 예측을 미리 적어 두고 21일 뒤에 채점합니다.</p>
+
+<h2>6. 컨셉별 요약</h2>
+
+
+<section id="concept-0" class="concept">
+  <h3>재테크 <span class="tag own">직접 계산</span></h3>
+  <p class="small muted">채널 110개 · 컨셉 평균 터짐 비율 10.6% · 과거 검증 배율 2.41 · 기준일 직전 28일</p>
+  <table><tr><th class="r">순위</th><th>주제</th><th>3배 이상 비율</th><th class="r">컨셉 평균 대비</th><th class="r">영상</th><th class="r">채널</th></tr>
+  <tr><td class="r">1</td><td>절약 · 가계부 · 지출 · 추천 · 레전드</td>
+    <td><span class="meter"><i style="width:41.7%"></i></span>42%</td>
+    <td class="r">3.9배</td><td class="r">36</td><td class="r">25</td></tr><tr><td class="r">2</td><td>비트코인 · 거래소 · 코인 · 후기 · 정리</td>
+    <td><span class="meter"><i style="width:35.4%"></i></span>35%</td>
+    <td class="r">3.3배</td><td class="r">48</td><td class="r">27</td></tr><tr><td class="r">3</td><td>지출 · 가계부 · 절약 · 꿀팁 · 근황</td>
+    <td><span class="meter"><i style="width:30.3%"></i></span>30%</td>
+    <td class="r">2.9배</td><td class="r">66</td><td class="r">45</td></tr><tr><td class="r">4</td><td>가계부 · 절약 · 지출 · 정리 · 추천</td>
+    <td><span class="meter"><i style="width:27.0%"></i></span>27%</td>
+    <td class="r">2.5배</td><td class="r">37</td><td class="r">29</td></tr><tr><td class="r">5</td><td>비트코인 · 코인 · 거래소 · 비교 · 근황</td>
+    <td><span class="meter"><i style="width:25.6%"></i></span>26%</td>
+    <td class="r">2.4배</td><td class="r">43</td><td class="r">29</td></tr>
+  </table>
+  <p class="small" style="margin:10px 0 4px"><b>대표 사례</b></p>
+  <ul class="small"><li>가계부 지출 꿀팁
+    <span class="muted">· 재테크 채널 102 · 평소의 19.6배 · 조회수 364,555</span></li><li>지출 가계부 도전
+    <span class="muted">· 재테크 채널 35 · 평소의 13.0배 · 조회수 113,165</span></li><li>지출 가계부 실험
+    <span class="muted">· 재테크 채널 58 · 평소의 11.7배 · 조회수 2,020,484</span></li></ul>
+</section>
+
+<section id="concept-1" class="concept">
+  <h3>요리 <span class="tag own">직접 계산</span></h3>
+  <p class="small muted">채널 110개 · 컨셉 평균 터짐 비율 9.9% · 과거 검증 배율 2.33 · 기준일 직전 28일</p>
+  <table><tr><th class="r">순위</th><th>주제</th><th>3배 이상 비율</th><th class="r">컨셉 평균 대비</th><th class="r">영상</th><th class="r">채널</th></tr>
+  <tr><td class="r">1</td><td>볶음밥 · 간장 · 계란 · 비교 · 후기</td>
+    <td><span class="meter"><i style="width:38.5%"></i></span>38%</td>
+    <td class="r">3.9배</td><td class="r">65</td><td class="r">41</td></tr><tr><td class="r">2</td><td>계란 · 간장 · 볶음밥 · 실험 · 후기</td>
+    <td><span class="meter"><i style="width:31.2%"></i></span>31%</td>
+    <td class="r">3.2배</td><td class="r">32</td><td class="r">22</td></tr><tr><td class="r">3</td><td>가슴살 · 드레싱 · 샐러드 · 꿀팁 · 추천</td>
+    <td><span class="meter"><i style="width:23.8%"></i></span>24%</td>
+    <td class="r">2.4배</td><td class="r">80</td><td class="r">45</td></tr><tr><td class="r">4</td><td>간장 · 계란 · 볶음밥 · 비교 · 후기</td>
+    <td><span class="meter"><i style="width:19.4%"></i></span>19%</td>
+    <td class="r">2.0배</td><td class="r">31</td><td class="r">25</td></tr><tr><td class="r">5</td><td>떡볶이 · 어묵 · 고추장 · 주의 · 정리</td>
+    <td><span class="meter"><i style="width:13.3%"></i></span>13%</td>
+    <td class="r">1.3배</td><td class="r">45</td><td class="r">32</td></tr>
+  </table>
+  <p class="small" style="margin:10px 0 4px"><b>대표 사례</b></p>
+  <ul class="small"><li>계란 볶음밥 꿀팁
+    <span class="muted">· 요리 채널 107 · 평소의 33.2배 · 조회수 7,703</span></li><li>계란 간장 추천
+    <span class="muted">· 요리 채널 101 · 평소의 15.4배 · 조회수 6,319</span></li><li>드레싱 샐러드 후기
+    <span class="muted">· 요리 채널 94 · 평소의 14.7배 · 조회수 11,008</span></li></ul>
+</section>
+
+<section id="concept-2" class="concept">
+  <h3>게임 <span class="tag own">직접 계산</span></h3>
+  <p class="small muted">채널 110개 · 컨셉 평균 터짐 비율 10.8% · 과거 검증 배율 2.36 · 기준일 직전 28일</p>
+  <table><tr><th class="r">순위</th><th>주제</th><th>3배 이상 비율</th><th class="r">컨셉 평균 대비</th><th class="r">영상</th><th class="r">채널</th></tr>
+  <tr><td class="r">1</td><td>설계도 · 건축 · 자동 · 설계 · 자동화</td>
+    <td><span class="meter"><i style="width:38.5%"></i></span>38%</td>
+    <td class="r">3.5배</td><td class="r">39</td><td class="r">29</td></tr><tr><td class="r">2</td><td>신캐 · 밸런스 · 스킬 · 꿀팁 · 도전</td>
+    <td><span class="meter"><i style="width:30.2%"></i></span>30%</td>
+    <td class="r">2.8배</td><td class="r">129</td><td class="r">56</td></tr><tr><td class="r">3</td><td>건축 · 자동 · 설계도 · 설계 · 자동화</td>
+    <td><span class="meter"><i style="width:24.4%"></i></span>24%</td>
+    <td class="r">2.2배</td><td class="r">78</td><td class="r">51</td></tr><tr><td class="r">4</td><td>강화 · 아이템 · 확률 · 추천 · 꿀팁</td>
+    <td><span class="meter"><i style="width:15.2%"></i></span>15%</td>
+    <td class="r">1.4배</td><td class="r">33</td><td class="r">27</td></tr><tr><td class="r">5</td><td>랭크 · 승급 · 티어 · 주의 · 도전</td>
+    <td><span class="meter"><i style="width:10.4%"></i></span>10%</td>
+    <td class="r">1.0배</td><td class="r">77</td><td class="r">47</td></tr>
+  </table>
+  <p class="small" style="margin:10px 0 4px"><b>대표 사례</b></p>
+  <ul class="small"><li>자동화 설계도 후기
+    <span class="muted">· 게임 채널 108 · 평소의 16.3배 · 조회수 3,215</span></li><li>신캐 스킬 주의
+    <span class="muted">· 게임 채널 85 · 평소의 13.5배 · 조회수 307,971</span></li><li>밸런스 스킬 레전드
+    <span class="muted">· 게임 채널 14 · 평소의 13.5배 · 조회수 2,814</span></li></ul>
+</section>
+
+<section id="concept-3" class="concept">
+  <h3>반려동물 <span class="tag own">직접 계산</span></h3>
+  <p class="small muted">채널 110개 · 컨셉 평균 터짐 비율 10.3% · 과거 검증 배율 2.54 · 기준일 직전 28일</p>
+  <table><tr><th class="r">순위</th><th>주제</th><th>3배 이상 비율</th><th class="r">컨셉 평균 대비</th><th class="r">영상</th><th class="r">채널</th></tr>
+  <tr><td class="r">1</td><td>사료 · 알러지 · 급여 · 정리 · 주의</td>
+    <td><span class="meter"><i style="width:30.1%"></i></span>30%</td>
+    <td class="r">2.9배</td><td class="r">113</td><td class="r">56</td></tr><tr><td class="r">2</td><td>장난감 · 노즈워크 · 정리 · 비교 · 근황</td>
+    <td><span class="meter"><i style="width:26.7%"></i></span>27%</td>
+    <td class="r">2.6배</td><td class="r">75</td><td class="r">43</td></tr><tr><td class="r">3</td><td>노즈워크 · 장난감 · 레전드 · 꿀팁 · 후기</td>
+    <td><span class="meter"><i style="width:21.6%"></i></span>22%</td>
+    <td class="r">2.1배</td><td class="r">37</td><td class="r">27</td></tr><tr><td class="r">4</td><td>병원 · 접종 · 예방 · 추천 · 주의</td>
+    <td><span class="meter"><i style="width:15.2%"></i></span>15%</td>
+    <td class="r">1.5배</td><td class="r">33</td><td class="r">24</td></tr><tr><td class="r">5</td><td>훈련 · 강아지 · 산책 · 꿀팁 · 추천</td>
+    <td><span class="meter"><i style="width:13.5%"></i></span>13%</td>
+    <td class="r">1.3배</td><td class="r">52</td><td class="r">31</td></tr>
+  </table>
+  <p class="small" style="margin:10px 0 4px"><b>대표 사례</b></p>
+  <ul class="small"><li>알러지 급여 후기
+    <span class="muted">· 반려동물 채널 45 · 평소의 12.0배 · 조회수 2,606,202</span></li><li>장난감 터그 비교
+    <span class="muted">· 반려동물 채널 95 · 평소의 8.7배 · 조회수 23,933</span></li><li>예방 접종 주의
+    <span class="muted">· 반려동물 채널 70 · 평소의 8.0배 · 조회수 31,137</span></li></ul>
+</section>
+
+<section id="concept-4" class="concept">
+  <h3>과학 <span class="tag own">직접 계산</span></h3>
+  <p class="small muted">채널 110개 · 컨셉 평균 터짐 비율 10.9% · 과거 검증 배율 2.20 · 기준일 직전 28일</p>
+  <table><tr><th class="r">순위</th><th>주제</th><th>3배 이상 비율</th><th class="r">컨셉 평균 대비</th><th class="r">영상</th><th class="r">채널</th></tr>
+  <tr><td class="r">1</td><td>곰팡이 · 발효 · 미생물 · 근황 · 실험</td>
+    <td><span class="meter"><i style="width:41.8%"></i></span>42%</td>
+    <td class="r">3.9배</td><td class="r">67</td><td class="r">39</td></tr><tr><td class="r">2</td><td>전도 · 자석 · 부상 · 초전도 · 초전</td>
+    <td><span class="meter"><i style="width:40.0%"></i></span>40%</td>
+    <td class="r">3.7배</td><td class="r">55</td><td class="r">33</td></tr><tr><td class="r">3</td><td>미생물 · 발효 · 곰팡이 · 주의 · 실험</td>
+    <td><span class="meter"><i style="width:40.4%"></i></span>40%</td>
+    <td class="r">3.7배</td><td class="r">47</td><td class="r">31</td></tr><tr><td class="r">4</td><td>자석 · 부상 · 전도 · 초전 · 초전도</td>
+    <td><span class="meter"><i style="width:36.4%"></i></span>36%</td>
+    <td class="r">3.4배</td><td class="r">44</td><td class="r">31</td></tr><tr><td class="r">5</td><td>전도 · 자석 · 부상 · 초전 · 도전</td>
+    <td><span class="meter"><i style="width:21.6%"></i></span>22%</td>
+    <td class="r">2.0배</td><td class="r">37</td><td class="r">31</td></tr>
+  </table>
+  <p class="small" style="margin:10px 0 4px"><b>대표 사례</b></p>
+  <ul class="small"><li>곰팡이 미생물 근황
+    <span class="muted">· 과학 채널 32 · 평소의 17.6배 · 조회수 2,211</span></li><li>곰팡이 발효 후기
+    <span class="muted">· 과학 채널 37 · 평소의 13.1배 · 조회수 1,687,074</span></li><li>발효 곰팡이 비교
+    <span class="muted">· 과학 채널 106 · 평소의 11.9배 · 조회수 8,929</span></li></ul>
+</section>
+
+<section id="concept-5" class="concept">
+  <h3>뷰티 <span class="tag own">직접 계산</span></h3>
+  <p class="small muted">채널 110개 · 컨셉 평균 터짐 비율 10.8% · 과거 검증 배율 2.69 · 기준일 직전 28일</p>
+  <table><tr><th class="r">순위</th><th>주제</th><th>3배 이상 비율</th><th class="r">컨셉 평균 대비</th><th class="r">영상</th><th class="r">채널</th></tr>
+  <tr><td class="r">1</td><td>여드름 · 진정 · 흉터 · 꿀팁 · 후기</td>
+    <td><span class="meter"><i style="width:41.0%"></i></span>41%</td>
+    <td class="r">3.8배</td><td class="r">61</td><td class="r">40</td></tr><tr><td class="r">2</td><td>립스틱 · 발색 · 틴트 · 후기 · 비교</td>
+    <td><span class="meter"><i style="width:42.9%"></i></span>43%</td>
+    <td class="r">4.0배</td><td class="r">42</td><td class="r">32</td></tr><tr><td class="r">3</td><td>틴트 · 립스틱 · 발색 · 정리 · 주의</td>
+    <td><span class="meter"><i style="width:33.8%"></i></span>34%</td>
+    <td class="r">3.1배</td><td class="r">74</td><td class="r">41</td></tr><tr><td class="r">4</td><td>흉터 · 진정 · 여드름 · 후기 · 비교</td>
+    <td><span class="meter"><i style="width:25.4%"></i></span>25%</td>
+    <td class="r">2.3배</td><td class="r">71</td><td class="r">42</td></tr><tr><td class="r">5</td><td>파운데이션 · 커버 · 쿠션 · 비교 · 주의</td>
+    <td><span class="meter"><i style="width:11.8%"></i></span>12%</td>
+    <td class="r">1.1배</td><td class="r">34</td><td class="r">22</td></tr>
+  </table>
+  <p class="small" style="margin:10px 0 4px"><b>대표 사례</b></p>
+  <ul class="small"><li>발색 립스틱 후기
+    <span class="muted">· 뷰티 채널 20 · 평소의 16.9배 · 조회수 87,045</span></li><li>립스틱 틴트 실험
+    <span class="muted">· 뷰티 채널 40 · 평소의 12.1배 · 조회수 2,890</span></li><li>흉터 여드름 레전드
+    <span class="muted">· 뷰티 채널 6 · 평소의 11.4배 · 조회수 356,757</span></li></ul>
+</section>
+
+
+<h2>7. 알려진 약점</h2>
+<ul><li>과거 검증의 성과값은 게시 30일 뒤 조회수다. 기준일 직전에 올라온 영상의 조회수 일부는 기준일 이후에 쌓인 것이라 결과가 낙관적으로 나올 수 있다. 미리 적는 검증이 이 문제를 없앤 확인이다.</li><li>삭제되거나 비공개가 된 영상은 과거 데이터에 없다. 잘 안 된 영상이 더 많이 지워졌다면 터짐 비율이 실제보다 높게 보인다.</li><li>주제는 제목·설명·태그의 글자만으로 묶는다. 영상의 만듦새, 썸네일, 음악은 반영하지 않는다.</li><li>터짐 비율은 그 주제를 올린 채널들의 실적이다. 같은 주제를 따라 해도 같은 결과가 난다는 보장은 아니다.</li><li>채널 풀은 검색으로 찾은 채널이라 전체 한국어 쇼츠 채널을 고르게 대표하지 않는다.</li><li>채널의 규모 구간은 가장 최근 구독자 수로 정한다. 과거 시점의 검증에서도 지금의 규모를 쓰므로, 그 사이 크게 자란 채널은 규모별 비교(가설 8·9)에서 잘못된 구간에 들어간다.</li><li>전망 모델(가설 10)의 학습 자료에는 검증 시점보다 뒤에 쌓인 조회수가 일부 들어간다. 가설 10은 참고용으로만 본다.</li></ul>
+
+<h2>8. YouTube API 약관</h2>
+<ul>
+  <li>통계를 30일 넘게 보관하고, 배수 같은 지표를 직접 계산하고, 여러 채널을 비교하려면 YouTube의 "Analytics &amp; Reporting" 승인이 필요하다. 승인 전에는 실제 통계 수집을 시작하지 않는다.</li>
+  <li>승인 후에도 직접 계산한 값에는 그 사실을 표시하고, 제목·설명은 30일 안에 갱신하거나 지우며, 통계와 직접 계산한 값은 36개월까지만 보관한다.</li>
+  <li>상세: docs/api-terms-check.md, docs/api-audit-application.md</li>
+</ul>
+
+<h2>9. 서비스 권고</h2>
+<ul><li>가설 8: 아직 판단할 수 없다.</li><li>가설 9: 구독자 1천 미만 채널에도 주제별 조회수 범위를 보여 주는 화면을 둔다.</li><li>가설 10: 전망 모델이 더 낫지 않았다. 단순 통계 추천으로 서비스한다.</li></ul>
+
+<footer>Topic Radar · 이 보고서의 배수, 터짐 비율, 배율, 컨셉·주제 이름은 Topic Radar가 계산한 추정이며 YouTube나 Google이 제공·승인·보증한 것이 아닙니다. 과거 실적에 근거한 값이고 앞으로의 결과를 약속하지 않습니다.
+<a href="https://www.youtube.com/t/terms">YouTube 서비스 약관</a></footer>
+</body></html>
